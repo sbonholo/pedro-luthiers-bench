@@ -1181,7 +1181,7 @@ function billetAt(kind){if(cur.drag)return null;const it=S_WOOD.items.find(i=>i.
 function intoView(el){let once=false;return()=>{if(!once){once=true;const r=el.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight-20)el.scrollIntoView({block:'center',behavior:REDUCED?'auto':'smooth'});}return true;};}
 function tutorial(){
   TutorialKit.run([
-    {text:'Drag a spruce block down to the Top plate tray.',done:()=>si>0||!!G.picks.top,at:()=>billetAt('spruce'),gesture:'dragy',side:'top',gap:8},
+    {text:'Drag a spruce block down to the Top plate tray.',done:()=>si>0||!!G.picks.top,at:()=>billetAt('spruce'),gesture:'dragy',side:'top',gap:8,ready:intoView(cv)},
     {text:'Now drag a maple block to the tray beside it.',done:()=>si>0||!!G.picks.back,at:()=>billetAt('maple'),gesture:'dragy',side:'top',gap:8},
     {text:'Press Continue. The notebook explains each new job.',done:()=>si>0,at:'#btnNext',ready:intoView($('#btnNext'))}
   ],{replay:true,onDone:()=>{if(cv.getBoundingClientRect().top<0)cv.scrollIntoView({block:'start',behavior:REDUCED?'auto':'smooth'});}});}
