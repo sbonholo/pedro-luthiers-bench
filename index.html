@@ -1179,9 +1179,9 @@ TutorialKit.init({key:'luthiers-bench:tutorial',lang:'en',sfx:k=>k==='done'?chim
 function onBench(x,y){const r=cv.getBoundingClientRect();return{x:r.left+x/W*r.width,y:r.top+y/H*r.height,w:0,h:0};}
 function billetAt(kind){if(cur.drag)return null;const it=S_WOOD.items.find(i=>i.kind===kind&&!i.slot);return it&&onBench(it.x+it.w/2,it.y+it.h/2);}
 function intoView(el){let once=false;return()=>{if(!once){once=true;const r=el.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight-20)el.scrollIntoView({block:'center',behavior:REDUCED?'auto':'smooth'});}return true;};}
-function tutorial(){
+function tutorial(){ /* on a phone held sideways the first bubble sits between the spruce and the trays */
   TutorialKit.run([
-    {text:'Drag a spruce block down to the Top plate tray.',done:()=>si>0||!!G.picks.top,at:()=>billetAt('spruce'),gesture:'dragy',side:'top',gap:8,ready:intoView(cv)},
+    {text:'Drag a spruce block down to the Top plate tray.',done:()=>si>0||!!G.picks.top,at:()=>billetAt('spruce'),gesture:'dragy',side:'top',gap:innerHeight<500?165:8,ready:intoView(cv)},
     {text:'Now drag a maple block to the tray beside it.',done:()=>si>0||!!G.picks.back,at:()=>billetAt('maple'),gesture:'dragy',side:'top',gap:8},
     {text:'Press Continue. The notebook explains each new job.',done:()=>si>0,at:'#btnNext',ready:intoView($('#btnNext'))}
   ],{replay:true,onDone:()=>{if(cv.getBoundingClientRect().top<0)cv.scrollIntoView({block:'start',behavior:REDUCED?'auto':'smooth'});}});}
